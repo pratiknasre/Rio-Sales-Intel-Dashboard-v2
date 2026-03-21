@@ -2406,9 +2406,9 @@ function parseExcelToBlocks(wb) {
       const r=rows[i];const emp=xlSS(r[0]);const ds=xlDateStr(r[1]);if(!emp||ds!==targetDate)continue;
       if(!dayRecs[emp])dayRecs[emp]={tc:0,pc:0,sale_value:0,mtd_value:0,first_activity:'',last_activity:'',on_time:'',rio_can:0,rio_boom:0,rio_go:0,rio_indie:0,indie_can:0};
       const d=dayRecs[emp],tc=xlSN(r[38]),pc=xlSN(r[39]),sv=xlSN(r[51]),rc=xlSN(r[89]),rb=xlSN(r[88]),rg=xlSN(r[87]),ri=xlSN(r[91]),ric=xlSN(r[92]);
-      if(tc)d.tc=tc; if(pc)d.pc=pc; if(sv)d.sale_value=sv;
-      if(rc)d.rio_can=rc; if(rb)d.rio_boom=rb; if(rg)d.rio_go=rg;
-      if(ri)d.rio_indie=ri; if(ric)d.indie_can=ric;
+      if(tc)d.tc+=tc; if(pc)d.pc+=pc; if(sv)d.sale_value+=sv;
+      if(rc)d.rio_can+=rc; if(rb)d.rio_boom+=rb; if(rg)d.rio_go+=rg;
+      if(ri)d.rio_indie+=ri; if(ric)d.indie_can+=ric;
       const mtd=xlSN(r[61]);if(mtd>d.mtd_value)d.mtd_value=mtd;
       const fa=xlTimeFmt(r[71]);if(fa&&(!d.first_activity||fa<d.first_activity))d.first_activity=fa;
       const la=xlTimeFmt(r[72]);if(la&&la>d.last_activity)d.last_activity=la;
@@ -2667,9 +2667,9 @@ function parseGSheetsToBlocks(sheets) {
       const r = rowsM[i]; const emp = xlSS(r[0]); const ds = xlDateStr(r[1]); if (!emp || ds !== targetDate) continue;
       if (!dayRecs[emp]) dayRecs[emp] = { tc:0, pc:0, sale_value:0, mtd_value:0, first_activity:'', last_activity:'', on_time:'', rio_can:0, rio_boom:0, rio_go:0, rio_indie:0, indie_can:0 };
       const d = dayRecs[emp], tc=xlSN(r[38]), pc=xlSN(r[39]), sv=xlSN(r[51]), rc=xlSN(r[89]), rb=xlSN(r[88]), rg=xlSN(r[87]), ri=xlSN(r[91]), ric=xlSN(r[92]);
-      if (tc) d.tc=tc; if (pc) d.pc=pc; if (sv) d.sale_value=sv;
-      if (rc) d.rio_can=rc; if (rb) d.rio_boom=rb; if (rg) d.rio_go=rg;
-      if (ri) d.rio_indie=ri; if (ric) d.indie_can=ric;
+      if (tc) d.tc+=tc; if (pc) d.pc+=pc; if (sv) d.sale_value+=sv;
+      if (rc) d.rio_can+=rc; if (rb) d.rio_boom+=rb; if (rg) d.rio_go+=rg;
+      if (ri) d.rio_indie+=ri; if (ric) d.indie_can+=ric;
       const mtd = xlSN(r[61]); if (mtd > d.mtd_value) d.mtd_value = mtd;
       const fa = xlTimeFmt(r[71]); if (fa && (!d.first_activity || fa < d.first_activity)) d.first_activity = fa;
       const la = xlTimeFmt(r[72]); if (la && la > d.last_activity) d.last_activity = la;
